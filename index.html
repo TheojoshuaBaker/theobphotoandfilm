@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Theo B. — Life in Stills and Motion</title>
+  <meta
+    name="description"
+    content="Theo B. is a photographer and filmmaker based in Tulsa, Oklahoma. Events, portraits, headshots, weddings, music videos and documentaries. Now booking 2027."
+  />
+  <meta property="og:title" content="Theo B. — Life in Stills and Motion" />
+  <meta
+    property="og:description"
+    content="Photography and filmmaking focused on capturing people, moments, and stories in a natural, visually compelling way. Based in Tulsa, OK & travel worldwide."
+  />
+  <meta property="og:image" content="img/events/engagement-5.jpg" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" href="img/theo-b-logo.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Plus+Jakarta+Sans:wght@200;300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle editorial film-grain overlay -->
+  <div class="film-grain" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand-link" aria-label="Theo B. — Home">
+        <img
+          src="img/theo-b-logo.png"
+          alt="Theo B. logo"
+          class="brand-avatar"
+          width="54"
+          height="54"
+        />
+        <span class="brand-name font-cinematic">
+          THEO B. <span class="brand-sub">— PHOTO &amp; FILM</span>
+        </span>
+      </a>
+
+      <nav class="desktop-nav" aria-label="Primary">
+        <a href="#home" class="nav-link">Home</a>
+        <a href="#photo" class="nav-link">Photo</a>
+        <a href="#film" class="nav-link">Film</a>
+        <a href="#contact" class="nav-link">Contact</a>
+        <a href="#contact" class="nav-cta">Book 2027</a>
+      </nav>
+
+      <button
+        type="button"
+        class="mobile-menu-btn"
+        id="mobile-menu-btn"
+        aria-label="Toggle menu"
+        aria-expanded="false"
+        aria-controls="mobile-nav"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+
+    <nav class="mobile-nav" id="mobile-nav" aria-label="Mobile Navigation" hidden>
+      <a href="#home" class="mobile-nav-link">Home</a>
+      <a href="#photo" class="mobile-nav-link">Photo</a>
+      <a href="#film" class="mobile-nav-link">Film</a>
+      <a href="#contact" class="mobile-nav-link">Contact</a>
+      <a href="#contact" class="mobile-nav-cta">Book 2027</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <!-- Left: Looping Video Reel + Headline & CTAs (rendered first on mobile for strong above-the-fold hierarchy) -->
+      <div class="hero-left">
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          poster="img/events/engagement-5.jpg"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <source src="video/films/year-recap.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-video-scrim" aria-hidden="true"></div>
+
+        <div class="hero-content">
+          <div class="hero-top-meta">
+            <span class="eyebrow">TULSA, OKLAHOMA &amp; BEYOND</span>
+          </div>
+
+          <div class="hero-headline-block">
+            <h1 class="hero-title font-cinematic">LIFE IN STILLS &amp; MOTION</h1>
+            <p class="hero-sub">
+              Photography and filmmaking focused on capturing people, moments, and stories in a
+              natural, visually compelling way.
+            </p>
+            <div class="hero-actions">
+              <a href="#portfolio" class="btn-primary">Explore Work</a>
+              <a href="#contact" class="btn-outline">Inquire for 2027</a>
+            </div>
+          </div>
+
+          <div class="hero-footer-bar">
+            <div class="hero-status">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span>Now Booking 2027</span>
+              <span class="status-sep" aria-hidden="true">·</span>
+              <button type="button" id="motion-toggle" class="motion-toggle" aria-pressed="false">
+                Pause
+              </button>
+            </div>
+            <a href="#portfolio" class="scroll-cue">Scroll to Explore ↓</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 5-Tile Cross-Fading Stills Collage -->
+      <div class="hero-right">
+        <div id="collage" class="hero-collage" aria-label="Featured photography highlights">
+          <div class="collage-slot slot-1">
+            <img
+              src="img/events/engagement-10.jpg"
+              alt="Newly engaged couple embracing at night"
+              style="object-position: 50% 40%"
+              decoding="async"
+            />
+          </div>
+          <div class="collage-slot slot-2">
+            <img
+              src="img/events/event-7.jpg"
+              alt="Volunteers serving food at an outdoor cookout"
+              style="object-position: 45% 40%"
+              decoding="async"
+            />
+          </div>
+          <div class="collage-slot slot-3">
+            <img
+              src="img/portraits/portrait-2.jpg"
+              alt="Smiling person looking over one shoulder against a yellow backdrop"
+              style="object-position: 50% 20%"
+              decoding="async"
+            />
+          </div>
+          <div class="collage-slot slot-4">
+            <img
+              src="img/portraits/theorosa-72.jpg"
+              alt="Smiling person in a red top in tall grass at sunset"
+              style="object-position: 50% 20%"
+              decoding="async"
+            />
+          </div>
+          <div class="collage-slot slot-5">
+            <img
+              src="img/events/event-4.jpg"
+              alt="Candid moment at an outdoor community event"
+              style="object-position: 65% 45%"
+              decoding="async"
+            />
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Archive Header -->
+    <section id="portfolio" class="archive-banner">
+      <div class="container archive-banner-inner">
+        <span class="eyebrow">THE ARCHIVE</span>
+        <h2 class="archive-title font-cinematic">THEO B. PORTFOLIO</h2>
+        <div class="gold-divider" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- 01 / STILLS — PHOTOGRAPHY -->
+    <section id="photo" class="portfolio-section">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">01 / STILLS</span>
+            <h2 class="section-heading font-cinematic">PHOTOGRAPHY</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Photography Categories">
+            <button type="button" class="filter-tab active" data-stills-filter="all" role="tab" aria-selected="true">
+              All Stills
+            </button>
+            <button type="button" class="filter-tab" data-stills-filter="events" role="tab" aria-selected="false">
+              Events
+            </button>
+            <button type="button" class="filter-tab" data-stills-filter="portraits" role="tab" aria-selected="false">
+              Portraits
+            </button>
+            <button type="button" class="filter-tab" data-stills-filter="headshots" role="tab" aria-selected="false">
+              Headshots
+            </button>
+            <button type="button" class="filter-tab" data-stills-filter="creative" role="tab" aria-selected="false">
+              Creative
+            </button>
+          </div>
+        </div>
+
+        <!-- All Stills: 4 Asymmetric Category Cover Cards -->
+        <div id="stills-overview" class="stills-overview" data-stills-panel="all">
+          <div class="stills-col-left">
+            <button
+              type="button"
+              class="category-card card-tall"
+              data-open-filter="events"
+              aria-label="View the events gallery"
+            >
+              <div class="category-media aspect-5-6">
+                <img
+                  src="img/events/engagement-5.jpg"
+                  alt="Newly engaged couple by a lake at sunset"
+                  style="object-position: 50% 50%"
+                />
+              </div>
+              <div class="category-meta">
+                <span class="category-title">Events &amp; Gatherings</span>
+                <span class="category-sub">01 / Tulsa, OK</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="category-card card-grow"
+              data-open-filter="creative"
+              aria-label="View the creative gallery"
+            >
+              <div class="category-media aspect-4-5 grow-media">
+                <img
+                  src="img/creative/creative-2.jpg"
+                  alt="Boxer throwing a punch in red gloves"
+                  style="object-position: 50% 30%"
+                />
+              </div>
+              <div class="category-meta">
+                <span class="category-title">Creative Sessions</span>
+                <span class="category-sub">04 / Concept &amp; Style</span>
+              </div>
+            </button>
+          </div>
+
+          <div class="stills-col-right">
+            <button
+              type="button"
+              class="category-card"
+              data-open-filter="portraits"
+              aria-label="View the portraits gallery"
+            >
+              <div class="category-media aspect-4-5">
+                <img
+                  src="img/portraits/grad-portrait.jpg"
+                  alt="Graduate in a gown outside a glass building"
+                  style="object-position: 50% 35%"
+                />
+              </div>
+              <div class="category-meta">
+                <span class="category-title">Portraits</span>
+                <span class="category-sub">02 / On Location</span>
+              </div>
+            </button>
+
+            <button
+              type="button"
+              class="category-card"
+              data-open-filter="headshots"
+              aria-label="View the headshots gallery"
+            >
+              <div class="category-media aspect-4-5">
+                <img
+                  src="img/headshots/headshot-1.jpg"
+                  alt="Headshot of a smiling person in a denim shirt"
+                  style="object-position: 50% 15%"
+                />
+              </div>
+              <div class="category-meta">
+                <span class="category-title">Professional &amp; Creative Headshots</span>
+                <span class="category-sub">03 / Studio &amp; Location</span>
+              </div>
+            </button>
+          </div>
+        </div>
+
+        <!-- Category Galleries (populated cleanly by app.js with Lightbox support) -->
+        <div id="stills-gallery-container" class="stills-gallery-grid" hidden></div>
+      </div>
+    </section>
+
+    <!-- 02 / MOTION — VIDEOGRAPHY & FILMS -->
+    <section id="film" class="portfolio-section section-bordered">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-index">02 / MOTION</span>
+            <h2 class="section-heading font-cinematic">VIDEOGRAPHY &amp; FILMS</h2>
+          </div>
+
+          <div class="filter-tabs" role="tablist" aria-label="Film Categories">
+            <button type="button" class="filter-tab active" data-film-filter="all" role="tab" aria-selected="true">
+              All Films
+            </button>
+            <button type="button" class="filter-tab" data-film-filter="weddings" role="tab" aria-selected="false">
+              Weddings
+            </button>
+            <button type="button" class="filter-tab" data-film-filter="documentaries" role="tab" aria-selected="false">
+              Documentaries
+            </button>
+            <button type="button" class="filter-tab" data-film-filter="social" role="tab" aria-selected="false">
+              Social Content
+            </button>
+          </div>
+        </div>
+
+        <div id="films-grid" class="films-grid"></div>
+      </div>
+    </section>
+
+    <!-- 03 / CONTACT — INQUIRY FORM -->
+    <section id="contact" class="contact-section section-bordered">
+      <div class="container contact-grid">
+        <div class="contact-info">
+          <span class="section-index">03 / CONTACT</span>
+          <h2 class="contact-heading font-cinematic">LET'S TELL YOUR STORY</h2>
+          <p class="contact-copy">
+            Based in Tulsa, Oklahoma — capturing stories across the Midwest and worldwide.
+            Currently booking weddings, commercial work, events, and portrait sessions for 2027.
+          </p>
+
+          <dl class="contact-details">
+            <div class="contact-row">
+              <dt>Email</dt>
+              <dd><a href="mailto:theojoshuabaker@gmail.com">theojoshuabaker@gmail.com</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>Direct Call / Text</dt>
+              <dd><a href="tel:+19282167607">+1 (928) 216-7607</a></dd>
+            </div>
+            <div class="contact-row">
+              <dt>Instagram</dt>
+              <dd>
+                <a href="https://instagram.com/theobphotos" target="_blank" rel="noopener">
+                  @theobphotos
+                </a>
+              </dd>
+            </div>
+            <div class="contact-row">
+              <dt>Location</dt>
+              <dd>Tulsa, Oklahoma &amp; Travel Worldwide</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="contact-form-wrap">
+          <form
+            id="inquiry-form"
+            name="inquiry"
+            method="POST"
+            data-netlify="true"
+            netlify-honeypot="bot-field"
+            class="inquiry-form"
+          >
+            <input type="hidden" name="form-name" value="inquiry" />
+            <input type="hidden" name="subject" value="New Portfolio Inquiry — Theo B. Photo &amp; Film" />
+            <p class="sr-only">
+              <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+            </p>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="name">Full Name <span class="req">*</span></label>
+                <input
+                  id="name"
+                  name="name"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Your name"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="email">Email Address <span class="req">*</span></label>
+                <input
+                  id="email"
+                  name="email"
+                  type="email"
+                  autocomplete="email"
+                  placeholder="you@example.com"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service">Service Needed <span class="req">*</span></label>
+              <select id="service" name="service" required>
+                <option value="" disabled selected>Select Service...</option>
+                <option value="photography-events">Photography — Events</option>
+                <option value="photography-portraits">Photography — Portraits &amp; Creative</option>
+                <option value="photography-headshots">Photography — Headshots &amp; Branding</option>
+                <option value="videography-wedding">Videography — Wedding Film</option>
+                <option value="videography-music">Videography — Music Video</option>
+                <option value="videography-doc">Videography — Documentary / Film</option>
+                <option value="videography-social">Videography — Social Media Content</option>
+                <option value="both">Both Stills &amp; Motion Package</option>
+              </select>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-group">
+                <label for="date">Date / Timeframe <span class="req">*</span></label>
+                <input
+                  id="date"
+                  name="date"
+                  type="text"
+                  placeholder="e.g. June 15, 2027 or Fall 2027"
+                  required
+                />
+              </div>
+
+              <div class="form-group">
+                <label for="budget">Estimated Budget <span class="req">*</span></label>
+                <select id="budget" name="budget" required>
+                  <option value="" disabled selected>Select Range...</option>
+                  <option value="custom">Custom Amount</option>
+                  <option value="1k-2.5k">$1,000 – $2,500</option>
+                  <option value="2.5k-5k">$2,500 – $5,000</option>
+                  <option value="5k-plus">$5,000+</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Conditional Custom Budget Input -->
+            <div class="form-group" id="custom-budget-field" hidden>
+              <label for="custom-budget">Your Budget <span class="req">*</span></label>
+              <input
+                id="custom-budget"
+                name="custom-budget"
+                type="text"
+                autocomplete="off"
+                placeholder="e.g. $400"
+                pattern=".*[0-9].*"
+                title="Enter an amount, such as $400"
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="source">How did you hear about me?</label>
+              <select id="source" name="source">
+                <option value="" disabled selected>Choose Source...</option>
+                <option value="instagram">Instagram (@theobphotos)</option>
+                <option value="word-of-mouth">Word of Mouth / Friend</option>
+                <option value="google">Search / Google</option>
+                <option value="past-work">Saw previous event / film</option>
+                <option value="other">Other</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="details">Tell me about your vision / project details</label>
+              <textarea
+                id="details"
+                name="details"
+                rows="4"
+                placeholder="Share any creative details, locations, or inspiration..."
+              ></textarea>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary btn-submit" id="submit-btn">
+                Send Inquiry
+              </button>
+              <p id="form-status" class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-text font-cinematic">
+        THEO B. · LIFE IN STILLS AND MOTION &nbsp;•&nbsp; © 2027 THEO B. ALL RIGHTS RESERVED.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Photo Lightbox -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer" hidden>
+    <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close photo viewer">
+      &times;
+    </button>
+    <button type="button" class="lightbox-nav lightbox-prev" id="lightbox-prev" aria-label="Previous photo">
+      &#8592;
+    </button>
+    <figure class="lightbox-figure">
+      <img id="lightbox-img" src="" alt="" />
+      <figcaption class="lightbox-caption">
+        <span id="lightbox-alt"></span>
+        <span id="lightbox-counter"></span>
+      </figcaption>
+    </figure>
+    <button type="button" class="lightbox-nav lightbox-next" id="lightbox-next" aria-label="Next photo">
+      &#8594;
+    </button>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
