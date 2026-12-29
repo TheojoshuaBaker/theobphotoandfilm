@@ -264,6 +264,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initHeroMotion();
   initStills();
   initFilms();
+  initTestimonials();
   initLightbox();
   initInquiryForm();
 });
@@ -624,6 +625,68 @@ function openLightbox(index) {
   counterEl.textContent = `${lightboxIndex + 1} / ${activeGalleryList.length}`;
   lb.hidden = false;
   document.body.style.overflow = "hidden";
+}
+
+function initTestimonials() {
+  const videos = document.querySelectorAll(".testimonial-video");
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  videos.forEach((vid) => {
+    vid.muted = true;
+    vid.defaultMuted = true;
+    vid.playsInline = true;
+    vid.setAttribute("muted", "");
+    vid.setAttribute("playsinline", "");
+    vid.setAttribute("webkit-playsinline", "");
+
+    const loopStart = parseFloat(vid.dataset.loopStart || "0");
+    const loopEnd = parseFloat(vid.dataset.loopEnd || "0");
+
+    if (loopEnd > loopStart) {
+      vid.addEventListener("loadedmetadata", () => {
+        if (vid.currentTime < loopStart || vid.currentTime >= loopEnd) {
+          try {
+            vid.currentTime = loopStart;
+          } catch {}
+        }
+      });
+      vid.addEventListener("timeupdate", () => {
+        if (vid.currentTime >= loopEnd) {
+          try {
+            vid.currentTime = loopStart;
+          } catch {}
+        }
+      });
+    }
+
+    if (reducedMotion) {
+      vid.pause();
+      return;
+    }
+
+    const tryPlay = () => {
+      const p = vid.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          window.removeEventListener("touchstart", tryPlay);
+          window.removeEventListener("scroll", tryPlay);
+        }).catch(() => {});
+      }
+    };
+
+    tryPlay();
+    vid.addEventListener("canplay", tryPlay, { once: true });
+    window.addEventListener("touchstart", tryPlay, { passive: true });
+    window.addEventListener("scroll", tryPlay, { passive: true });
+  });
+
+  document.querySelectorAll("[data-open-film-filter]").forEach((link) => {
+    link.addEventListener("click", () => {
+      const filter = link.dataset.openFilmFilter;
+      const tab = document.querySelector(`[data-film-filter="${filter}"]`);
+      if (tab) tab.click();
+    });
+  });
 }
 
 function initInquiryForm() {
