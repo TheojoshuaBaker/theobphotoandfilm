@@ -616,23 +616,30 @@ function initInquiryForm() {
     statusEl.textContent = "";
 
     const formData = new FormData(form);
-    const body = new URLSearchParams(formData).toString();
+    const payload = Object.fromEntries(formData.entries());
 
     try {
-      const res = await fetch("/", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body,
-      });
-
-      if (res.ok && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") {
-        statusEl.textContent = "Thank you! Your inquiry has been sent — Theo will be in touch soon.";
-        form.reset();
-        syncBudget();
-      } else {
-        // Local preview fallback: confirm validation & offer direct mailto
+      if (location.hostname === "localhost" || location.hostname === "127.0.0.1") {
         statusEl.textContent =
-          "Inquiry validated! Once deployed to Netlify, submissions go straight to your inbox automatically.";
+          "Inquiry validated! On your live site, submissions go straight to theojoshuabaker@gmail.com.";
+      } else {
+        const res = await fetch("https://formsubmit.co/ajax/theojoshuabaker@gmail.com", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify(payload),
+        });
+
+        if (res.ok) {
+          statusEl.textContent = "Thank you! Your inquiry has been sent — Theo will be in touch soon.";
+          form.reset();
+          syncBudget();
+        } else {
+          statusEl.textContent =
+            "Could not submit online right now — please email theojoshuabaker@gmail.com directly.";
+        }
       }
     } catch {
       statusEl.textContent =
