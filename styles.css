@@ -306,6 +306,17 @@ a {
   object-position: 56% 50%;
   transform: scale(1.42);
   transform-origin: center center;
+  pointer-events: none;
+}
+
+.hero-video::-webkit-media-controls,
+.hero-video::-webkit-media-controls-enclosure,
+.hero-video::-webkit-media-controls-panel,
+.hero-video::-webkit-media-controls-play-button,
+.hero-video::-webkit-media-controls-start-playback-button {
+  display: none !important;
+  opacity: 0 !important;
+  -webkit-appearance: none;
 }
 
 .hero-video-scrim {

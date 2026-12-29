@@ -297,11 +297,48 @@ function initHeroMotion() {
   let paused = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let nextSlot = 0;
 
-  if (paused && video) {
-    video.pause();
-    if (toggleBtn) {
-      toggleBtn.textContent = "Play";
-      toggleBtn.setAttribute("aria-pressed", "true");
+  if (video) {
+    video.muted = true;
+    video.defaultMuted = true;
+    video.playsInline = true;
+    video.setAttribute("muted", "");
+    video.setAttribute("playsinline", "");
+    video.setAttribute("webkit-playsinline", "");
+
+    const tryPlayHero = () => {
+      if (paused) return;
+      const playPromise = video.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            window.removeEventListener("touchstart", tryPlayHero);
+            window.removeEventListener("pointerdown", tryPlayHero);
+            window.removeEventListener("scroll", tryPlayHero);
+            window.removeEventListener("click", tryPlayHero);
+          })
+          .catch(() => {});
+      }
+    };
+
+    if (paused) {
+      video.pause();
+      if (toggleBtn) {
+        toggleBtn.textContent = "Play";
+        toggleBtn.setAttribute("aria-pressed", "true");
+      }
+    } else {
+      tryPlayHero();
+      video.addEventListener("loadedmetadata", tryPlayHero, { once: true });
+      video.addEventListener("canplay", tryPlayHero, { once: true });
+      window.addEventListener("pageshow", tryPlayHero);
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) tryPlayHero();
+      });
+      // Fallback for iOS Low Power Mode: start immediately on first touch or scroll
+      window.addEventListener("touchstart", tryPlayHero, { passive: true });
+      window.addEventListener("pointerdown", tryPlayHero, { passive: true });
+      window.addEventListener("scroll", tryPlayHero, { passive: true });
+      window.addEventListener("click", tryPlayHero, { passive: true });
     }
   }
 
